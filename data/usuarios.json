@@ -1,0 +1,14 @@
+[
+    {
+        "caso": "login_exitoso",
+        "usuario": "standard_user",
+        "clave": "secret_sauce",
+        "resultado_esperado": "inventory.html"
+    },
+    {
+        "caso": "usuario_bloqueado",
+        "usuario": "locked_out_user",
+        "clave": "secret_sauce",
+        "resultado_esperado": "Epic sadface: Sorry, this user has been locked out."
+    }
+]
