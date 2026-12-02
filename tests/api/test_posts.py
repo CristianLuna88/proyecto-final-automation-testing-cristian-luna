@@ -1,6 +1,10 @@
 import pytest
 
-from utils.metodos_http import obtener_publicacion, crear_publicacion
+from utils.metodos_http import (
+    obtener_publicacion,
+    crear_publicacion,
+    eliminar_publicacion
+)
 from utils.data_loader import cargar_datos
 
 
@@ -55,3 +59,35 @@ def test_crear_publicacion():
     assert datos["userId"] == datos_enviados["userId"]
     assert datos["title"] == datos_enviados["title"]
     assert datos["body"] == datos_enviados["body"]
+
+@pytest.mark.api
+def test_eliminar_publicacion():
+    """Verifica la eliminacion de una publicacion existente."""
+
+    datos_esperados = cargar_datos("posts.json")["publicacion_existente"]
+
+    respuesta = eliminar_publicacion(datos_esperados["id"])
+
+    # Validar codigo de estado
+    assert respuesta.status_code == 200
+
+    datos = respuesta.json()
+
+    # Validar estructura y contenido
+    assert isinstance(datos, dict)
+    assert datos == {}
+
+@pytest.mark.api
+def test_obtener_publicacion_inexistente():
+    """Verifica la respuesta ante una publicacion inexistente."""
+
+    respuesta = obtener_publicacion(99999)
+
+    # Validar codigo de estado
+    assert respuesta.status_code == 404
+
+    datos = respuesta.json()
+
+    # Validar estructura y contenido
+    assert isinstance(datos, dict)
+    assert datos == {}
