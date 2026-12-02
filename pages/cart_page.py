@@ -10,6 +10,7 @@ class CartPage:
     _NOMBRE = (By.CSS_SELECTOR, ".inventory_item_name")
     _PRECIO = (By.CSS_SELECTOR, ".inventory_item_price")
     _CANTIDAD = (By.CSS_SELECTOR, ".cart_quantity")
+    _BOTON_CHECKOUT = (By.ID, "checkout")
 
     def __init__(self, driver):
         self.driver = driver
@@ -36,3 +37,10 @@ class CartPage:
             })
 
         return datos_productos
+
+    def iniciar_checkout(self):
+        """Inicia el proceso de compra."""
+
+        self.wait.until(
+            EC.element_to_be_clickable(self._BOTON_CHECKOUT)
+        ).click()
