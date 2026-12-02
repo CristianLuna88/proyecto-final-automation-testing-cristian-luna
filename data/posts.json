@@ -1,0 +1,12 @@
+{
+    "publicacion_existente": {
+        "id": 1,
+        "userId": 1,
+        "title": "sunt aut facere repellat provident occaecati excepturi optio reprehenderit"
+    },
+    "nueva_publicacion": {
+        "userId": 1,
+        "title": "Prueba de automatizacion",
+        "body": "Publicacion creada mediante Requests y Pytest"
+    }
+}
