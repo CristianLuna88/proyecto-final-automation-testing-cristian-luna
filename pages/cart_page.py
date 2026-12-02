@@ -39,8 +39,11 @@ class CartPage:
         return datos_productos
 
     def iniciar_checkout(self):
-        """Inicia el proceso de compra."""
-
         self.wait.until(
             EC.element_to_be_clickable(self._BOTON_CHECKOUT)
         ).click()
+
+        self.wait.until(
+            EC.url_contains("checkout-step-one.html"),
+            "No se pudo acceder al formulario de checkout"
+        )

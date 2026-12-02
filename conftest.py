@@ -17,12 +17,20 @@ def driver():
     options = Options()
     options.add_argument("--start-maximized")
 
+    # Evitar alertas de contrasenas durante las pruebas
+    preferencias = {
+        "credentials_enable_service": False,
+        "profile.password_manager_enabled": False,
+        "profile.password_manager_leak_detection": False
+    }
+
+    options.add_experimental_option("prefs", preferencias)
+
     navegador = webdriver.Chrome(options=options)
 
     yield navegador
 
     navegador.quit()
-
 
 @pytest.hookimpl(hookwrapper=True)
 def pytest_runtest_makereport(item, call):
@@ -44,6 +52,7 @@ def pytest_runtest_makereport(item, call):
             navegador = item.funcargs.get("driver")
 
             if navegador is not None:
+                logger.info(f"URL al momento del fallo: {navegador.current_url}")
 
                 try:
                     ruta_capturas = (
